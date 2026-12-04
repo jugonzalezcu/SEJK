@@ -7,139 +7,188 @@ Mahia Alejandra Vanegas Parrado
 
 Julián González Cuellar
 
-# S.E.J.K. — Sistema de Estudio Julick
+David Santiago Farfán
 
-## Descripción del proyecto
+# S.E.J.K. – Sistema de Estudio Julick
 
-S.E.J.K. (Sistema de Estudio Julick) es un proyecto desarrollado en la Universidad Nacional de Colombia, sede Bogotá, orientado a mejorar los métodos de estudio, la concentración, la memoria y el aprendizaje autónomo de los estudiantes universitarios.
+**Universidad Nacional de Colombia – Sede Bogotá**  
+**Departamento de Ingeniería Eléctrica y Electrónica**  
+**ODS 4 – Educación de calidad**
 
-El proyecto se encuentra relacionado con el Objetivo de Desarrollo Sostenible 4 (ODS 4): Educación de calidad. Su fundamento teórico se basa en técnicas de aprendizaje y memorización propuestas por Ramón Campayo y Jaime García Serrano.
+## 1. Descripción del proyecto
 
-## Implementaciones del proyecto
+S.E.J.K. (Sistema de Estudio Julick) es un proyecto tecnológico y educativo orientado al fortalecimiento de las habilidades de aprendizaje, concentración, memoria y estudio de los estudiantes mediante herramientas interactivas.
 
-Durante el desarrollo del proyecto se conservaron las dos implementaciones propuestas:
+El proyecto se fundamenta en las técnicas de aprendizaje y memorización propuestas por Ramón Campayo y Jaime García Serrano, buscando ofrecer una herramienta accesible que se adapte a las necesidades de los estudiantes.
 
-- **Aplicación informática:** desarrollada mediante MIT App Inventor, incorpora herramientas y ejercicios orientados al fortalecimiento de la memoria, la concentración y los hábitos de estudio.
-- **Dispositivo electrónico con pantalla táctil:** desarrollado mediante una pantalla con microcontrolador ESP32 integrado, programada utilizando Arduino IDE.
+Para su desarrollo se realizaron dos implementaciones:
 
-Ambas implementaciones cuentan con herramientas educativas complementadas mediante videos explicativos y animaciones disponibles en el canal de YouTube MateJULICK.
+- **Aplicación informática:** desarrollada mediante MIT App Inventor.
+- **Dispositivo electrónico:** desarrollado mediante una pantalla táctil con un microcontrolador ESP32 integrado y programado mediante Arduino IDE.
 
-## Implementación electrónica del LED
-
-Como parte del desarrollo electrónico del dispositivo, se planteó la incorporación de un LED externo que complementara el ejercicio de memoria y concentración disponible en la pantalla táctil.
-
-Mediante la modificación del código original de la ESP32, se logró controlar la intensidad luminosa del LED utilizando una señal PWM generada por el GPIO 22.
-
-La intensidad luminosa del LED aumenta y disminuye de manera sincronizada con el tamaño de la esfera presentada durante el ejercicio de concentración.
-
-Las pruebas realizadas mediante una protoboard permitieron comprobar satisfactoriamente el funcionamiento del circuito y su sincronización con la interfaz gráfica.
-
-Asimismo, se conservaron las funcionalidades originales del dispositivo, incorporando el control del LED sin eliminar los ejercicios ni las herramientas previamente desarrolladas.
-
-El dispositivo puede utilizarse tanto con el módulo LED conectado como sin él, sin necesidad de modificar nuevamente su programación.
-
-## Diseño de la PCB
-
-Para consolidar la implementación electrónica, se desarrolló una placa de circuito impreso (PCB) mediante KiCad 10.0.8.
-
-La PCB funciona como un módulo de expansión externo conectado a la ESP32 mediante dos conexiones: PWM y GND.
-
-El diseño incorpora los siguientes componentes:
-
-- Una resistencia de 330 Ω.
-- Un LED de 5 mm.
-- Un conector de dos pines con separación de 2,54 mm.
-
-El diseño utiliza pistas de cobre en una sola cara, con el objetivo de simplificar el proceso de fabricación y reducir sus costos.
-
-Se realizaron las comprobaciones de reglas eléctricas (ERC), reglas de diseño (DRC) y correspondencia entre el esquema eléctrico y la PCB, obteniendo resultados sin errores ni advertencias en las comprobaciones ejecutadas.
-
-También se generaron los archivos Gerber y de taladrado necesarios para solicitar la fabricación física de la placa.
-
-## Programación y configuración de Arduino IDE
-
-Para la programación de la pantalla táctil y la incorporación del control PWM del LED se utilizó la siguiente configuración:
-
-| Parámetro | Configuración |
-|---|---|
-| Entorno de desarrollo | Arduino IDE 2.3.11 |
-| Placa | ESP32 Dev Module |
-| ESP32 Core | 3.3.12 |
-| Velocidad de carga | 115200 baudios |
-| Frecuencia de CPU | 240 MHz |
-| Modo de memoria Flash | DIO |
-| Frecuencia de memoria Flash | 40 MHz |
-| Tamaño de memoria Flash | 4 MB |
-| PSRAM | Desactivada |
-| Pin de control del LED | GPIO 22 |
-| Librería gráfica | TFT_eSPI |
-| Librería táctil | XPT2046_Touchscreen |
-
-Aunque durante el proceso de desarrollo se realizaron pruebas con diferentes velocidades de carga, finalmente se utilizó satisfactoriamente una velocidad de 115200 baudios.
-
-Los archivos de programación, las librerías y sus configuraciones se encuentran disponibles en el repositorio para facilitar la reproducción del proyecto.
-
-## Diagramas de cajas negras
-
-Durante el desarrollo del proyecto se realizaron diferentes versiones del diagrama de cajas negras, con el propósito de representar la estructura y el funcionamiento general del sistema.
-
-### Primera versión
-
-En la primera versión se planteó una implementación en la cual la pantalla táctil se encontraba como un elemento externo al microcontrolador.
-
-Esta versión corresponde a la propuesta inicial del sistema electrónico.
-
-### Segunda versión
-
-En la segunda versión se modificó la estructura del sistema debido a la selección de una pantalla táctil con microcontrolador ESP32 integrado.
-
-Esta versión representa la arquitectura utilizada actualmente para el funcionamiento de la pantalla táctil.
-
-### Tercera versión
-
-Se plantea desarrollar una tercera versión del diagrama de cajas negras, incorporando la PCB de expansión y el LED controlado mediante PWM.
-
-Esta actualización permitirá representar de manera más completa la implementación electrónica final del dispositivo.
-
-## Contenido del repositorio
-
-| Archivo o carpeta | Descripción |
-|---|---|
-| Proyecto taller de electrónica.pdf | Documento de requerimientos establecidos para el desarrollo del proyecto. |
-| Primera versión de diagrama de cajas negras.jpg | Representación inicial del sistema, considerando una pantalla externa al microcontrolador. |
-| Segunda versión de diagrama de cajas negras | Representación actualizada del sistema con pantalla y ESP32 integrados. |
-| S.E.J.K semana 4.pdf | Bitácora del proceso de diseño, programación, pruebas e implementación electrónica desarrollado durante la cuarta semana. |
-| SEJK_Configuración Arduino IDE.zip | Código fuente, librerías, archivos de configuración y recursos necesarios para programar la ESP32. |
-| SEJK_KiCad | Carpeta que contiene los archivos originales y editables del proyecto electrónico desarrollado en KiCad. |
-| SEJK_V1.0_Gerber.zip | Archivos Gerber y de taladrado necesarios para la fabricación física de la PCB. |
-| SEJK_Esquema_Electrico.pdf | Esquema eléctrico del circuito exportado directamente desde KiCad. |
-| SEJK_PCB_2D.png | Representación bidimensional de la PCB, mostrando las pistas, conexiones y distribución de los componentes. |
-| SEJK_PCB_3D.png | Representación tridimensional de la apariencia prevista de la PCB ensamblada. |
-| SEJK_BOM.csv | Lista de materiales necesarios para el ensamblaje de la PCB. |
-| README.md | Documento general de presentación y descripción del proyecto. |
-
-## Lista de materiales de la PCB
-
-| Referencia | Componente | Especificación | Cantidad |
-|---|---|---|---|
-| R1 | Resistencia | 330 Ω | 1 |
-| D1 | LED | 5 mm | 1 |
-| J1 | Conector macho | 1×2 pines, separación de 2,54 mm | 1 |
-
-## Conclusiones
-
-El desarrollo de S.E.J.K. permitió integrar herramientas informáticas y electrónicas orientadas al fortalecimiento de los métodos de estudio.
-
-Se logró conservar el funcionamiento de las dos implementaciones originales e incorporar una nueva funcionalidad electrónica mediante el control de la intensidad luminosa de un LED, sincronizado con uno de los ejercicios de concentración.
-
-El diseño de la PCB representa un avance hacia la consolidación física del dispositivo, permitiendo sustituir las conexiones experimentales realizadas mediante protoboard por una implementación más compacta y organizada.
-
-Los archivos disponibles en este repositorio permiten consultar, estudiar, reproducir y continuar desarrollando el proyecto S.E.J.K.
+La implementación electrónica cuenta con dos versiones de PCB, diseñadas mediante KiCad, que incorporan funcionalidades adicionales al dispositivo.
 
 ---
 
-**S.E.J.K. V1.0 — Sistema de Estudio Julick**
+## 2. Versiones de la implementación electrónica
 
-Universidad Nacional de Colombia — Sede Bogotá
+### V1.0 – LED
 
-Ingeniería Electrónica — 2026
+La primera versión incorpora un circuito electrónico que permite controlar la intensidad luminosa de un LED mediante una señal PWM proveniente del GPIO 22 del ESP32.
+
+La intensidad del LED se sincroniza con el ejercicio de seguimiento visual de la aplicación, aumentando y disminuyendo conforme cambia el tamaño de la figura presentada en la pantalla.
+
+Esta implementación conserva las funcionalidades originales del sistema S.E.J.K.
+
+### V2.0 – LED y Audio
+
+La segunda versión conserva las funcionalidades de la V1.0 e incorpora un sistema de conexión para un parlante.
+
+La PCB permite conducir la señal de audio proveniente de la salida SPEAK de la pantalla ESP32 hacia el parlante, reproduciendo una melodía de inicio cuando se enciende el dispositivo.
+
+De esta manera, se integran dos funcionalidades adicionales:
+
+- Control de intensidad luminosa mediante PWM.
+- Reproducción de audio durante el inicio del sistema.
+
+Ambas versiones permiten conectar y desconectar el módulo electrónico de la pantalla.
+
+---
+
+## 3. Estructura del repositorio
+
+El repositorio se encuentra organizado en diferentes carpetas y documentos que permiten consultar el proceso de desarrollo, la programación, el diseño electrónico y los archivos necesarios para la fabricación de las PCB.
+
+### 📁 Diagramas de cajas negras
+
+En esta carpeta se encuentran los cuatro diagramas de cajas negras elaborados durante las diferentes etapas del proyecto.
+
+Estos diagramas permiten visualizar la evolución de la implementación electrónica, las modificaciones realizadas y la incorporación progresiva de nuevos componentes y funcionalidades.
+
+La cuarta versión corresponde a la implementación que integra tanto el LED como el sistema de audio.
+
+### 📁 SEJK_KiCad
+
+Esta carpeta contiene el diseño electrónico correspondiente a la primera versión de la PCB, denominada **V1.0 – LED**.
+
+En ella se encuentran:
+
+- Archivos originales del proyecto desarrollado en KiCad.
+- Diseño de la placa de circuito impreso (PCB).
+- Esquema eléctrico.
+- Archivos Gerber y de perforación necesarios para su fabricación.
+- Imágenes de la PCB en dos dimensiones (2D).
+- Representaciones tridimensionales de la PCB (3D).
+
+Las imágenes fueron obtenidas mediante las herramientas de visualización de KiCad, permitiendo observar la distribución de los componentes y la apariencia de la placa antes de su fabricación.
+
+Los archivos Gerber permiten que las personas interesadas puedan solicitar la fabricación de esta primera versión.
+
+### 📁 SEJK_KiCad_V2.0_LED_AUDIO
+
+Esta carpeta contiene el diseño electrónico correspondiente a la segunda versión de la PCB, denominada **V2.0 – LED y Audio**.
+
+Esta versión incorpora las conexiones necesarias para integrar un parlante utilizando la salida de audio de la pantalla ESP32, conservando el circuito de control del LED de la primera versión.
+
+En esta carpeta se encuentran:
+
+- Archivos originales del proyecto desarrollado en KiCad.
+- Diseño actualizado de la PCB.
+- Esquema eléctrico de la segunda versión.
+- Archivos Gerber y de perforación necesarios para su fabricación.
+- Imágenes de la PCB en dos dimensiones (2D).
+- Representaciones tridimensionales de la PCB (3D).
+
+Estos archivos permiten consultar, modificar y reproducir el diseño electrónico de la segunda versión.
+
+### 📁 V1.0 - LED
+
+En esta carpeta se encuentra la programación correspondiente a la primera versión de la implementación electrónica.
+
+Se incluyen los archivos de código y las configuraciones utilizadas en Arduino IDE para programar el microcontrolador ESP32, incluyendo los recursos necesarios para el funcionamiento de la pantalla táctil y la implementación del LED.
+
+Esta versión permite controlar la intensidad luminosa del LED de manera sincronizada con el ejercicio de seguimiento visual.
+
+### 📁 V2.0 - LED Y AUDIO
+
+En esta carpeta se encuentra la programación correspondiente a la segunda versión de la implementación electrónica.
+
+Se incluyen los archivos de código y las configuraciones utilizadas en Arduino IDE para conservar las funcionalidades de la primera versión e incorporar la reproducción de una melodía al iniciar el dispositivo.
+
+Esta versión integra el control del LED y la reproducción de audio mediante un parlante conectado a la salida de audio de la pantalla ESP32.
+
+---
+
+## 4. Documentación del proyecto
+
+### 📄 Proyecto taller de electrónica.pdf
+
+Este documento corresponde al desarrollo inicial del proyecto, elaborado de acuerdo con los requerimientos establecidos en la asignatura de Taller de Electrónica.
+
+En él se encuentra la información relacionada con la fundamentación, planificación, alcance y viabilidad del proyecto, incluyendo los siguientes aspectos:
+
+- Identificación y estudio de la problemática.
+- Caracterización de la población afectada.
+- Justificación del proyecto.
+- Objetivo general y objetivos específicos.
+- Relación con el ODS 4: Educación de calidad.
+- Descripción del prototipo.
+- Fundamentación y marco teórico.
+- Business Model Canvas.
+- Requerimientos funcionales.
+- Requerimientos no funcionales.
+- Evaluación de viabilidad de los requerimientos funcionales y no funcionales.
+- Alcance del dispositivo electrónico.
+- Alcance de la aplicación informática.
+- Aspectos que quedan fuera del alcance inicial del proyecto.
+- Referencias bibliográficas utilizadas para el desarrollo de la implementación.
+
+Este documento permite comprender los fundamentos académicos, técnicos y metodológicos que dieron origen al proyecto S.E.J.K.
+
+### 📄 S.E.J.K semana 4.pdf
+
+Debido a que S.E.J.K. también fue desarrollado como proyecto de la asignatura de Introducción a la Ingeniería Electrónica, se incluye la bitácora del proceso de trabajo realizado durante su desarrollo.
+
+Este documento recopila el proceso de investigación, planificación, diseño, programación y desarrollo de las dos implementaciones:
+
+- Aplicación informática desarrollada mediante MIT App Inventor.
+- Dispositivo electrónico desarrollado mediante una pantalla táctil con ESP32 integrado.
+
+Asimismo, documenta las actividades realizadas, las modificaciones efectuadas, las herramientas utilizadas y los avances obtenidos durante las diferentes etapas del proyecto.
+
+### 📄 SEJK_BOM.csv
+
+Este archivo corresponde a la lista de materiales (Bill of Materials – BOM) de la PCB V2.0.
+
+Contiene información sobre los componentes y puntos de conexión contemplados en el diseño electrónico, incluyendo sus referencias, cantidades, valores y huellas asignadas mediante KiCad.
+
+Esta información facilita la identificación de los elementos necesarios para la fabricación y el ensamblaje de la placa de circuito impreso.
+
+---
+
+## 5. Herramientas utilizadas
+
+| Herramienta | Aplicación |
+|---|---|
+| MIT App Inventor | Desarrollo de la aplicación informática. |
+| Arduino IDE | Programación del microcontrolador ESP32. |
+| KiCad | Diseño de esquemas eléctricos y PCB. |
+| Visor Gerber | Verificación de los archivos de fabricación. |
+| GitHub | Almacenamiento, documentación y control de versiones. |
+| ESP32 | Procesamiento y control del dispositivo electrónico. |
+
+---
+
+## 6. Conclusión
+
+El desarrollo de S.E.J.K. permitió integrar conocimientos de programación, electrónica, diseño de circuitos impresos y técnicas de aprendizaje en una propuesta tecnológica orientada a contribuir al Objetivo de Desarrollo Sostenible 4: Educación de calidad.
+
+La organización de este repositorio permite consultar la evolución del proyecto, acceder a sus diferentes versiones y disponer de los recursos técnicos y documentales necesarios para comprender y reproducir las implementaciones desarrolladas.
+
+Con la publicación de los códigos, configuraciones, diseños electrónicos, archivos de fabricación, diagramas y documentos académicos, se da por finalizada la documentación del desarrollo de las versiones V1.0 y V2.0 del proyecto S.E.J.K.
+
+**Gracias por consultar este repositorio.**
+
+**S.E.J.K. – Sistema de Estudio Julick**  
+**Universidad Nacional de Colombia – 2026**
+

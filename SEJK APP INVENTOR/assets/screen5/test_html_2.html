@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>Lectura Fotografica SEJK</title>
+
+<style>
+body{
+    background:#f5f5f5;
+	font-family: Arial, sans-serif;
+    margin:20px;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.button {
+  background-color: red;
+  border: none;
+  color: white;
+  padding: 5px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#texto{
+	border:1px solid #ccc;
+    padding:20px;
+    min-height:300px;
+    line-height:1.7;
+	font-size:small;
+}
+
+#speed_params{
+	display:grid;
+    grid-template-columns:repeat(2, 160px);
+	gap:10px;
+    align-items:center;
+}
+
+#controles{
+	position:fixed;
+	background:white;
+    gap:10px;
+    align-items:center;
+	border:1px solid #999;
+}
+
+#reader{
+	margin-top:80px;
+    border:1px solid #999;
+    background:white;
+    padding:20px;
+    overflow:hidden;
+    line-height:1.5;
+    box-sizing:border-box;
+}
+
+.cursor{
+    position:absolute;
+    width:12px;
+    height:12px;
+    background:red;
+    border-radius:50%;
+    pointer-events:none;
+    display:none;
+}
+
+#cursorInicio{
+    background:red;
+}
+
+#cursorFin{
+    background:blue;
+}
+
+#tiempo{
+    font-weight:bold;
+    font-size:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="controles">
+	
+	<div id="speed_params">
+		<label>PPM:</label>
+		<input id="ppm" type="number" value="400"></input>
+		<label>Fotos/Renglón:</label>
+		<input id="fotos" type="number" value="3"></input>
+	</div>
+	
+	<button class="button" onclick="iniciar()">Iniciar</button>
+	<button class="button" onclick="detener()">Detener</button>
+	<span id="tiempo">00:00</span>
+	
+</div>
+
+<div id="reader">
+<div id="texto">
+<b>El lugar más bonito del mundo</b>
+<br>
+<b>Capítulo 1</b>
+<br>
+Me llamo Juan y vivo en las montañas de Guatemala. Hay tres enormes
+volcanes cerca de mi pueblo, que se llama San Pablo y que está rodeado
+de montes escarpados. En las empinadas laderas hay campos muy verdes:
+son las plantaciones de maíz, ajos y cebollas.
+<br>
+En los valles, los frutos rojos de los cafetales maduran a la sombra de
+grandes árboles.
+<br>
+Hay muchas flores en mi pueblo y muchas aves: águilas, oropéndolas,
+búhos, picaflores y bandadas de loros que se lanzan desde los árboles
+para robar nuestro maíz parloteando en esa lengua suya que sólo ellos
+entienden.
+<br>
+San Pablo está al borde de en gran lago y hay otros siete pueblos en sus
+orillas, alrededor de él. La gente va de un pueblo a otro en lanchas con
+motor o en canoa. Hay una carretera, pero no es buena.
+<br>
+Nunca he ido a los otros pueblos, siempre he estado en San Pablo. En
+las noches tranquilas me gusta bajar hasta la orilla del lago y mirar las
+luces de las lanchas de los pescadores que se reflejan en las aguas
+oscuras.
+<br>
+Veo también las luces de los pueblos que están al otro lado del lago y
+los miles de estrellas que brillan allá arriba en el cielo, Y me parece como
+si cada una de estas luces me estuviera diciendo: «No estás solo»
+Nosotras estamos aquí contigo.»
+<br>
+En San Pablo hay perros sin amo y polvo en las calles, muy pocos
+coches y sólo algunos autobuses que vienen de las grandes ciudades; hay
+unas pocas muías que acarrean leña desde las montañas y hay mucha
+gente que también acarrea cosas: cántaros de agua, grandes cestos de
+pan o de verduras colocados en la cabeza, niños sujetos a la espalda y,
+algunas veces, hasta pesadas vigas de madera llevadas al hombro. Todo
+lo que necesitan transportar. Como no hay muchos coches, si alguien
+quiere algo tiene que cargar con ello por muy pesado que sea.
+<br>
+Cuando llega la noche las gentes dejan de acarrear cosas; a esa hora
+salen de casa sólo para pasear por el pueblo, divertirse, contar historias y
+charlar con los amigos. Todo el mundo anda por las calles, por el centro de
+las calles, y si un coche llega cuando alguien está hablando de algo
+interesante o contando una buena historia, pues el coche tiene que
+esperar, porque nadie se apartará para dejarle paso hasta que la historia
+se termine.
+<br>
+Aquí las historias son importantes; los coches, no.
+<br>
+Junto a la playa hay algo que es de verdad muy muy bonito: es una casa
+de un solo piso, pero muy grande, con muchas ventanas; está rodeada de
+flores y palmeras y tiene pavos reales andando por el césped y una puerta
+de hierro por la que se sale directamente al lago.
+<br>
+Allí nací yo. Bueno, la verdad es que yo nací en una casita que hay
+detrás de la casa grande. Mi padre era el guarda de la casa grande, y a él
+y a mi madre les habían dejado la casa pequeña para que vivieran.
+<br>
+Después de nacer yo, mi padre quería salir por las noches con sus amigos,
+igual que lo hacía cuando todavía no estaba casado con mi madre, y mi
+madre le decía que no tenían suficiente dinero para eso, así que se
+pelearon y un día mi padre se marchó.
+<br>
+Me contaron que tomó el autobús y se fue a la capital, que no está muy
+lejos. Nunca volvió para vernos a mi madre o a mí. La verdad es que yo
+me acuerdo más de los pavos reales que andaban por el césped de la casa
+donde vivíamos que de mi padre.
+<br>
+Cuando mi padre se marchó, los dueños de la casa grande contrataron a
+otro guarda y, claro, quisieron que viviera en nuestra casita, así que mi
+madre tuvo que marcharse. Sólo tenía diecisiete años y nada de dinero, ni
+sabía cómo iba a poder cuidar de mí, así que ella y yo nos fuimos a casa
+de mi abuela.
+<br>
+El abuelo se murió hace ya mucho tiempo, pero, por suerte, la abuela no
+es pobre. Tiene una casa hecha de bloques de cemento, las ventanas no
+tienen cristales, pero tienen puertecillas de madera que la abuela cierra
+por las noches o cuando llueve. La casa tiene cuatro habitaciones y en las
+paredes de las cuatro cuelgan muchos cuadros que ha pintado mi tío
+Miguel; son muy bonitos y él dice que algún día los venderá.
+<br>
+En la parte de afuera, la abuela tiene muchas flores, así que la casa está
+muy bonita. Claro que lo mejor de todo es que la abuela es la dueña de la
+casa y del terreno donde está. Guarda los documentos que lo dicen en una
+caja de hierro debajo de su cama; sabe muy bien lo que dicen porque una
+persona de su confianza se los leyó, y nadie, gracias a Dios, puede quitarle
+a la abuela su casa ni el terreno que la rodea.
+<br>
+La casa de la abuela es grande, pero está bastante llena de gente,
+porque mis tres tíos que no están casados viven con nosotros, y también
+alguna de mis cinco tías casadas y sus hijos vienen a veces a quedarse
+durante un tiempo. Hasta los hijos de sus primos han vivido temporadas
+con nosotros.
+<br>
+La cosa es que si alguien de la familia se queda sin trabajo o se pone
+enfermo, o no se lleva bien con su marido, o tiene cualquier otro
+problema, se viene a vivir con la abuela. Ella se ocupa de todo el mundo
+hasta que el que sea puede arreglárselas por su cuenta. Aunque algunas
+veces se ve claramente que a ella le gustaría que la gente no tardase
+tanto en arreglar sus cosas y marcharse.
+<br>
+La abuela se gana la vida vendiendo arroz con leche en el mercado
+grande, donde la gente va cada día a comprar cosas de comer. El arroz
+con leche que hace la abuela es especial: no se come con cuchara, se
+bebe caliente en un vaso. Es un líquido espeso y dulce, y le pone mucha
+canela. Nadie en el pueblo sabe hacer un arroz con leche como el de la
+abuela. Se levanta a las cinco de la mañana para empezar a hacerlo. Ha
+hecho esto mismo casi todos los días de su vida desde que tenía trece
+años. Cuando nos vinimos a vivir con la abuela, yo dormía en la misma
+cama que mi madre y me despertaba cada mañana oyendo los ruidos que
+hacían los que se estaban levantando.
+<br>
+Oía a tío Miguel que murmuraba entre dientes:
+<br>
+—¿Dónde está mi zapato, mi zapato, mi zapato...?
+<br>
+Y a mi tía María que regañaba a su hijo Carlitos:
+<br>
+—¿Otra vez te has meado en la cama?
+<br>
+Y a Angélica, la regordeta hija pequeña de mi tía Tina, que lloraba
+porque no quería meterse en la ducha.
+<br>
+Y me llegaba el olor de la leña quemándose en la cocina, y el del arroz
+con leche hirviendo en el caldero grande y ahumado, y el de las tortillas
+que estaban haciéndose para el desayuno. Entonces mi madre y yo nos
+levantábamos y nos íbamos con nuestras toallas porque era nuestro turno
+de usar la ducha.
+<br>
+La abuela tiene agua corriente en su casa, pero la mayoría del pueblo
+no la tiene. Ella dice que la necesita para mantener su negocio de hacer
+arroz con leche; pero en casa de la abuela no hay electricidad ni agua
+caliente. Dice que la electricidad y el agua caliente son cosas caras y no
+necesarias.
+<br>
+</div>
+
+	<div id="cursorInicio" class="cursor"></div>
+	<div id="cursorFin" class="cursor"></div>
+
+</div>
+
+<script>
+
+const palabrasPorRenglon = 6;
+
+let lineaActual = 0;
+let fotoActual = 0;
+
+let totalLineas = 0;
+
+let timerLectura = null;
+let timerCronometro = null;
+
+let segundos = 0;
+
+const reader =
+document.getElementById("reader");
+
+const cursorInicio =
+document.getElementById("cursorInicio");
+
+const cursorFin =
+document.getElementById("cursorFin");
+
+const aproxRadius = 5;
+
+const paddingReader =
+Number( window.getComputedStyle(reader).padding.replace(/[a-zA-Z]/g, "") ) - aproxRadius;
+
+function formatearTiempo(){
+
+    const min =
+    Math.floor(segundos / 60);
+
+    const seg =
+    segundos % 60;
+
+    return (
+        String(min).padStart(2,"0")
+        + ":" +
+        String(seg).padStart(2,"0")
+    );
+}
+
+function calcularLineas(){
+
+    const estilo =
+    window.getComputedStyle(
+        document.getElementById("texto")
+    );
+
+    const lineHeight =
+    parseFloat(estilo.lineHeight);
+
+    const altura =
+    document.getElementById("texto")
+    .scrollHeight;
+
+    return Math.ceil(
+        altura / lineHeight
+    );
+}
+
+function moverCursor(){
+
+    const fotos =
+    parseInt(
+        document.getElementById("fotos").value
+    );
+
+    const lineHeight =
+    parseFloat(
+        getComputedStyle(
+            document.getElementById("texto")
+        ).lineHeight
+    );
+
+    const anchoUtil =
+        reader.clientWidth - 40;
+
+    const anchoFoto =
+        anchoUtil / fotos;
+	
+	const rect = reader.getBoundingClientRect();
+	const absoluteX = rect.left + window.scrollX;
+	const absoluteY = rect.top + window.scrollY;
+	
+	//console.log(`Absolute X: ${absoluteX}px, Absolute Y: ${absoluteY}px`);
+	
+    const y =
+        absoluteY + 2 +
+        lineaActual * lineHeight +
+        lineHeight / 2;
+
+    const x1 =
+        absoluteX + paddingReader + fotoActual * anchoFoto;
+
+    const x2 =
+        absoluteX + paddingReader + (fotoActual + 1)
+        * anchoFoto;
+
+    cursorInicio.style.left =
+        x1 + "px";
+
+    cursorInicio.style.top =
+        y + "px";
+
+    cursorFin.style.left =
+        x2 + "px";
+
+    cursorFin.style.top =
+        y + "px";
+	
+	cursorInicio.style.display =
+        "block";
+
+    cursorFin.style.display =
+        "block";
+
+    fotoActual++;
+
+    if(fotoActual >= fotos){
+
+        fotoActual = 0;
+        lineaActual++;
+    }
+
+    if(lineaActual >= totalLineas){
+
+        detener();
+    }
+
+}
+
+function iniciar(){
+
+    detener();
+
+    segundos = 0;
+
+    document.getElementById("tiempo")
+    .textContent = "00:00";
+
+    lineaActual = 0;
+    fotoActual = 0;
+
+    totalLineas =
+        calcularLineas();
+
+    const ppm =
+        parseInt(
+            document.getElementById("ppm").value
+        );
+
+    const fotos =
+        parseInt(
+            document.getElementById("fotos").value
+        );
+
+    const renglonesMinuto =
+        ppm / palabrasPorRenglon;
+
+    const fotosMinuto =
+        renglonesMinuto * fotos;
+
+    const msFoto =
+        60000 / fotosMinuto;
+
+    timerLectura =
+        setInterval(
+            moverCursor,
+            msFoto
+        );
+
+    timerCronometro =
+        setInterval(()=>{
+
+            segundos++;
+
+            document.getElementById("tiempo")
+            .textContent =
+                formatearTiempo();
+
+        },1000);
+
+}
+
+function detener(){
+
+    clearInterval(timerLectura);
+    clearInterval(timerCronometro);
+
+    cursorInicio.style.display =
+        "none";
+
+    cursorFin.style.display =
+        "none";
+}
+
+</script>
+
+</body>
+</html>
